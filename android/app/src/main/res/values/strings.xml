@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">STB Lama</string>
+    <string name="a11y_desc">Dipakai agar tombol Back dari remote bisa menutup aplikasi lain.</string>
+</resources>

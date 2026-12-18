@@ -1,0 +1,29 @@
+name: STB
+options:
+  bundleIdPrefix: id.gama
+  deploymentTarget:
+    iOS: "16.0"
+targets:
+  STB:
+    type: application
+    platform: iOS
+    sources: [STB]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: id.gama.stb
+        SWIFT_VERSION: "5.9"
+        TARGETED_DEVICE_FAMILY: "1"
+    info:
+      path: STB/Info.plist
+      properties:
+        CFBundleDisplayName: STB Lama
+        UILaunchScreen: {}
+        NSLocalNetworkUsageDescription: Untuk remote lewat browser di jaringan Wi-Fi.
+        NSAppTransportSecurity:
+          NSAllowsArbitraryLoads: true
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: true
+          UISceneConfigurations:
+            UIWindowSceneSessionRoleExternalDisplayNonInteractive:
+              - UISceneConfigurationName: External
+                UISceneDelegateClassName: $(PRODUCT_MODULE_NAME).ExternalSceneDelegate

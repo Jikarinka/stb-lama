@@ -1,0 +1,30 @@
+name: Build iOS IPA (unsigned)
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install XcodeGen
+        run: brew install xcodegen
+      - name: Generate project
+        working-directory: ios
+        run: xcodegen
+      - name: Build (tanpa signing)
+        working-directory: ios
+        run: |
+          xcodebuild -project STB.xcodeproj -scheme STB -configuration Release \
+            -sdk iphoneos -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" build
+      - name: Package IPA
+        working-directory: ios
+        run: |
+          mkdir Payload && cp -R build/Build/Products/Release-iphoneos/STB.app Payload/
+          zip -qr STB-unsigned.ipa Payload
+      - uses: actions/upload-artifact@v4
+        with:
+          name: stb-ios-unsigned-ipa
+          path: ios/STB-unsigned.ipa
